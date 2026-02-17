@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 
 from src.data_loader import load_all_timeframes
 from src.feature_engine import build_feature_matrix
-from src.label_maker import make_daily_labels, print_label_distribution
+from src.label_maker import make_daily_labels, align_features_and_labels, print_label_distribution
 from src.lgbm_model import train_lgbm, evaluate_lgbm, get_feature_importance
 from src.tcn_model import build_tcn_model, create_sequences, get_callbacks
 from src.evaluate import (
@@ -91,11 +91,10 @@ def main():
     print_label_distribution(label_df["label"])
 
     # ============================================================
-    # 4. 合并特征与标签, 划分数据集
+    # 4. 对齐特征与标签, 划分数据集
     # ============================================================
-    print("\n[4/6] 合并特征与标签, 划分数据集...")
-    merged = feature_matrix.merge(label_df[["date", "label"]], on="date", how="inner")
-    merged = merged.sort_values("date").reset_index(drop=True)
+    print("\n[4/6] 对齐特征与标签 (day t 特征 → 预测 day t+1 标签)...")
+    merged = align_features_and_labels(feature_matrix, label_df)
     print(f"  有效样本数: {len(merged)}")
 
     feature_cols = [c for c in merged.columns if c not in ["date", "label"]]
