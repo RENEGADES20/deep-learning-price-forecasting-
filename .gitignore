@@ -1,0 +1,37 @@
+# Data files
+data/okx/
+
+# Output
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TensorFlow / Model files
+*.h5
+*.keras
+*.pb
+saved_model/
+
+# Jupyter
+.ipynb_checkpoints/
